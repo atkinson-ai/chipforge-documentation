@@ -1,0 +1,42 @@
+---
+title: "Scoring"
+description: "How a design gets its score, in general terms."
+---
+
+The scoring formula belongs to the quest and changes from quest to quest. This page describes what stays the same. The formula of the active quest is in its quest package.
+
+## First pass every check, then score
+
+A design gets a score only if it passes every check. A design that fails a check is rejected with a reason and gets no score, however fast or small it is.
+
+Evaluation runs in tiers:
+
+| Tier | What is checked |
+|---|---|
+| T0: intake | The package is complete and well formed, and its declared figures are within the quest's limits. |
+| T1: build, simulate, verify | The design is built, simulated on the hidden tests and taken through the physical design flow. Results must be correct. |
+| T2: accuracy, energy, score | The quest's workloads are measured and the score is computed. |
+
+## What a score rewards
+
+Quests so far have combined:
+
+- **Performance**: how fast the design runs the quest's workloads.
+- **Area**: how much silicon it needs.
+- **Energy**: how much energy it uses for the work.
+- **Correctness and accuracy**: a requirement, not a trade-off.
+
+Area and power usually also have hard limits: a design over a limit is rejected.
+
+## Who is at fault
+
+Every failed evaluation names who is at fault:
+
+- **Miner fault**: something in the design. For example a missing compiler, a failed build or wrong results. The result stands.
+- **System fault**: something in the evaluation. For example a validator that ran out of memory or a tool error. The design is evaluated again by another validator and nothing counts against the miner.
+
+## The evaluation report
+
+Each evaluation produces a report with the verdict, the tier reached, the measured figures per workload and the reason for any failure. A summary is public on the design's page on the leaderboard. See [Results](/miners/results).
+
+Figures in a report are simulation results. Where a figure is projected to another process node or estimated, the report labels it as such.

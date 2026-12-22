@@ -1,0 +1,32 @@
+---
+title: "Requirements"
+description: "What you need to run a ChipForge validator."
+---
+
+A validator runs two things on one machine: the validator neuron and the ChipForge EDA server, which simulates and synthesizes every design. The EDA server sets the hardware needs.
+
+## Hardware
+
+| | CPU | RAM | Disk |
+|---|---|---|---|
+| Recommended | 16 cores / 32 threads | 64 GB | 500 GB SSD |
+| Minimum | 16 cores / 32 threads | 64 GB | 300 GB SSD |
+
+- **x86-64 only.** The toolchain does not run on ARM.
+- **Memory matters.** Single stages of an evaluation can use more than 20 GB. With less memory, evaluations fail, count as failures of your validator, and the design goes to another validator.
+- **Disk.** The evaluator refuses to install with less than 100 GB free. Quests can also need tens of GB of test data.
+- **A dedicated machine.** Each design gets the whole machine for hours. Other heavy workloads take the memory an evaluation needs.
+
+## Software and network
+
+- Linux (Ubuntu 22.04 or 24.04 recommended), Docker with the Compose plugin, `make`, `git`.
+- Outbound internet to the challenge server and a subtensor endpoint.
+- No inbound port except SSH. Keep the EDA server's port 8080 closed to the internet.
+
+## On the subnet
+
+- A hotkey registered on subnet 108.
+- A **validator permit**: the chain gives it to the top-staked hotkeys of the subnet.
+- A **validator key** from the ChipForge team. Ask on [Discord](https://discord.com/channels/799672011265015819/1408463235082092564).
+
+Next: [Setup](/validators/setup).

@@ -1,0 +1,27 @@
+---
+title: "Miner endpoints"
+description: "Used by the miner CLI. Signed with the miner's hotkey."
+---
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/challenges/active` | The active quest. |
+| GET | `/challenges/{id}/download` | The quest package. |
+| POST | `/challenges/{id}/generate-submission-id` | Reserve an ID for a new submission. Checks the limits. |
+| POST | `/challenges/{id}/submit` | Upload the design. |
+| GET | `/challenges/{id}/submissions/hotkey/{hotkey}` | Your submissions and their status. |
+| GET | `/submissions/{submission_id}/evaluation_logs` | Full logs of your own design. |
+| GET | `/reveals/{submission_id}/download` | A revealed winning design (registered hotkeys). |
+
+Replacing and withdrawing a queued design are also available through the CLI (`replace`, `withdraw`).
+
+## Typical refusals
+
+| Status | Meaning |
+|---|---|
+| 401 / 403 | Bad signature, hotkey not registered, banned, or not allowed to submit in this quest (for example it already submitted in another one). |
+| 409 | The design can no longer be changed: a validator has started on it. |
+| 429 | Rate limit or cooldown. |
+| 503 | Submissions are paused; the message says why. |
+
+The exact wording comes with each response.

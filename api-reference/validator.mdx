@@ -1,0 +1,16 @@
+---
+title: "Validator endpoints"
+description: "Used by the validator neuron. Signed, with the validator key."
+---
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/validator/sync` | Everything a validator needs in one cached call: the quest, its assignment, the evaluator in use, bans, the record ladder and weight plans. |
+| GET | `/challenges/{id}/batch/current` | The validator's current assignment; can claim new work. |
+| GET | `/challenges/{id}/submissions/{submission_id}/download` | Download an assigned design. |
+| POST | `/challenges/{id}/submissions/{submission_id}/submit_score` | Report the result and the evaluation report. |
+| POST | `/validator/status` | Report what the validator is doing, its versions and free disk. |
+
+A validator can only download and score a design it has been assigned.
+
+These endpoints are an internal contract between the validator neuron and the challenge server and can change between versions. Run the released neuron instead of building against them.

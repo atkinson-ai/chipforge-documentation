@@ -1,43 +1,34 @@
-# Mintlify Starter Kit
+# ChipForge docs
 
-Use the starter kit to get your docs deployed and ready to customize.
+Source of [docs.chipforge.io](https://docs.chipforge.io), built with [Mintlify](https://mintlify.com).
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+## Structure
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+| Folder | Content |
+|---|---|
+| `guides/` | How the subnet works: quests, scoring, rewards, FAQ |
+| `miners/` | Miner guide |
+| `validators/` | Validator guide |
+| `technical/` | Architecture, evaluation flow, evaluator, weights, security |
+| `api-reference/` | Challenge server API |
+| `whitepaper/` | The original 2025 white paper |
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+Navigation and redirects are in `docs.json`.
 
-## Development
+## Preview locally
 
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
-
-```
+```bash
 npm i -g mint
+mint dev            # http://localhost:3000
+mint broken-links   # check internal links
 ```
 
-Run the following command at the root of your documentation, where your `docs.json` is located:
+## Writing rules
 
-```
-mint dev
-```
+- Explain how things work; do not copy values that change per quest (limits, score to beat, reward settings). Point to the leaderboard or `GET /api/v1/public/rules`.
+- Scoring stays generic: it changes every quest.
+- A rule change on the subnet updates the matching page here.
 
-View your local preview at `http://localhost:3000`.
+## Publishing
 
-## Publishing changes
-
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
-
-## Need help?
-
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+Changes pushed to the default branch are deployed automatically by Mintlify.

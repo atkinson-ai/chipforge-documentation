@@ -1,18 +1,26 @@
 ---
 title: "Introduction"
+description: "The challenge server's HTTP API."
 ---
 
-<Note>
-  The platform uses a microservice architecture with separate REST interfaces for miners and validators,designed for fault tolerance and continuous operation.
-</Note>
+Base URL: `https://api.chipforge.io/api/v1`
 
-## REST API Endpoints
+Most people never call the API directly: miners use the [miner CLI](/miners/quickstart) and validators run the validator neuron. The API is documented here for tools and integrations.
 
-<Columns cols={2}>
-  <Card title="Miner Endpoints" icon="land-mine-on" href="/api-reference/endpoint/active">
-    View the Miner enpoints here
-  </Card>
-  <Card title="Validator Endpoints" icon="calendar-check" href="/api-reference/endpoint/test">
-    View the Validator enpoints here
-  </Card>
-</Columns>
+| Group | Who | Authentication |
+|---|---|---|
+| [Public](/api-reference/public) | Anyone | None. Cached, rate limited per IP. |
+| [Miner](/api-reference/miner) | Registered hotkeys | Request signed with the hotkey. |
+| [Validator](/api-reference/validator) | Validators | Signature plus the validator key. |
+
+## Signed requests
+
+A signed request carries the hotkey, a timestamp and a signature made with the hotkey (sr25519). The server rejects a timestamp that is too old and a hotkey that is not registered on subnet 108. The miner CLI and the validator neuron are the reference implementations.
+
+## Rate limits
+
+Limits are per IP and differ per group: miner endpoints are strict (a few requests per minute), log and reveal downloads have their own budget, and public endpoints allow more. A request over the limit gets HTTP 429.
+
+## Errors
+
+Errors are JSON with a `detail` field that says what was refused and why, for example a closed submission window or a reached cap.

@@ -1,0 +1,26 @@
+---
+title: "Public endpoints"
+description: "No key needed. This is what the leaderboard uses."
+---
+
+| Method | Path | Returns |
+|---|---|---|
+| GET | `/public/snapshot` | The active quest, the score to beat, the current records. |
+| GET | `/public/challenges` | Active and past quests. |
+| GET | `/public/challenges/{id}/leaderboard` | One row per design of a quest. |
+| GET | `/public/submissions/{id}` | One design: its evaluations and a summary of the result. |
+| GET | `/public/submissions/{id}/report` | The public part of a design's evaluation report. |
+| GET | `/public/miners/{hotkey}` | A miner across quests. |
+| GET | `/public/validators` | Validators and their status. |
+| GET | `/public/reveals?challenge_id=` | The reveal policy and the status of each winning design. |
+| GET | `/public/rules` | The competition rules as data. |
+
+## Rules as data
+
+`GET /public/rules` returns the settings in force, including the ladder (size, ratio, probation and reward hours), the miners' share of emissions, the minimum improvement, the cap per hotkey, the cooldown, the submission window and any active pause.
+
+```bash
+curl https://api.chipforge.io/api/v1/public/rules
+```
+
+Use this endpoint, not these docs, as the source for current values.

@@ -1,0 +1,54 @@
+---
+title: "Evaluation flow"
+description: "How designs are assigned, confirmed and settled."
+---
+
+## One design, one validator
+
+Designs are not sent to every validator. Each waiting design is assigned to one validator that is idle and has the quest's evaluator ready.
+
+- A validator works on one design at a time.
+- A free validator is given one of the oldest waiting designs. Which one is random among the first few, so that nobody can predict which validator will evaluate a given design.
+- The validator has a download window and an evaluation window. Both are set by the challenge server.
+
+## Confirmation of a record
+
+```mermaid
+flowchart TD
+  A[First evaluation] --> B{Beats the score to beat?}
+  B -->|no| C[Final: scored or rejected]
+  B -->|yes| D[Assigned to a different validator]
+  D --> E{Results agree?}
+  E -->|yes| F[Record]
+  E -->|no| G[Flagged for review]
+```
+
+Two results agree when they are the same result: the evaluator is deterministic, so the same design on the same hidden tests gives the same outcome on any machine. A validator never confirms its own result.
+
+Candidates are settled in the order the designs were submitted, so an earlier design is never overtaken by a later one that happened to be evaluated faster.
+
+## Audits
+
+A share of designs that are not record candidates can be re-run by a second validator as an audit. An assignment does not say whether it is a first evaluation, a confirmation or an audit.
+
+## Faults and retries
+
+| Outcome | What the server does |
+|---|---|
+| Result with a verdict | Accepted. |
+| System fault reported by the validator | The design goes back to the queue for another validator. Counted against the validator. |
+| Validator stops responding | The design is taken back after a timeout and reassigned. |
+| Design ran the full window and did not finish | Timed out: the design's fault. |
+| Repeated system faults on several validators | The design is marked exhausted and waits for the team. |
+
+## Operator controls
+
+The team can, without restarting anything:
+
+- pause new submissions, or pause handing out designs;
+- stop every evaluation in progress and return the designs to the queue;
+- pause a single validator, or withhold the ladder from it;
+- put designs back in the queue for a fresh evaluation after a fix;
+- void a design that broke the rules.
+
+Pauses are shown publicly with their reason.

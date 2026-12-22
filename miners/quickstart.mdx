@@ -1,0 +1,71 @@
+---
+title: "Quickstart"
+description: "From a wallet to your first submission."
+---
+
+## 1. Wallet and registration
+
+You need a Bittensor hotkey registered on subnet 108. See the [btcli docs](https://docs.learnbittensor.org/btcli) for wallets.
+
+```bash
+btcli wallet create --wallet-name mywallet --hotkey default
+btcli subnets register --netuid 108 --network finney --wallet-name mywallet --hotkey default
+```
+
+<Warning>
+  If the one-quest-per-hotkey rule is on, a hotkey that already submitted in an earlier quest cannot submit in the current one. Register a new hotkey for a new quest.
+</Warning>
+
+## 2. Get the miner software
+
+```bash
+git clone https://github.com/TatsuProject/ChipForge_SN108
+cd ChipForge_SN108
+cp .env.example .env
+```
+
+In `.env`, set `MINER_WALLET_NAME` (the wallet's folder name) and `MINER_HOTKEY`. The defaults are for mainnet.
+
+<Tabs>
+  <Tab title="Docker (recommended)">
+    ```bash
+    make up ROLE=miner      # start the miner
+    make logs ROLE=miner    # follow its logs
+    ```
+  </Tab>
+  <Tab title="Python">
+    ```bash
+    conda create -n chipforge-subnet python=3.12
+    conda activate chipforge-subnet
+    pip install -r requirements.txt
+    pip install -e .
+    ./start_miner.sh
+    ```
+  </Tab>
+</Tabs>
+
+The miner checks the challenge server regularly and downloads the active quest's package to `downloaded_active_challenge/<quest id>/`.
+
+## 3. Read the quest package
+
+The package holds the specification, the limits, the scoring formula and what a submission must contain. You can also fetch it by hand:
+
+```bash
+python3 python_scripts/miner_cli.py status      # the active quest and your submissions
+python3 python_scripts/miner_cli.py download    # download and extract the package
+```
+
+## 4. Build and test your design
+
+Test locally before you submit: submissions per hotkey are limited. See [Testing locally](/miners/testing-locally).
+
+## 5. Submit
+
+```bash
+python3 python_scripts/miner_cli.py submit solution.zip --dry_run        # check without sending
+python3 python_scripts/miner_cli.py submit solution.zip --check_status   # submit
+```
+
+With Docker: `make submit FILE=solution.zip`.
+
+Next: [Submitting](/miners/submitting) for the rules, and [Results](/miners/results) for what happens after.

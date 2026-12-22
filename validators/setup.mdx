@@ -1,0 +1,63 @@
+---
+title: "Setup"
+description: "Install the EDA server and the validator."
+---
+
+## 1. EDA server
+
+```bash
+git clone https://github.com/TatsuProject/chipforge_eda_server
+cd chipforge_eda_server
+```
+
+Follow its README to configure and start it. Protect it with a token:
+
+```bash
+openssl rand -hex 32
+```
+
+Put the value in the EDA server's `.env` as `V2_ADMIN_TOKEN`. Check that it answers:
+
+```bash
+curl http://localhost:8080/v2/health
+```
+
+## 2. Validator
+
+```bash
+git clone https://github.com/TatsuProject/ChipForge_SN108
+cd ChipForge_SN108
+cp .env.example .env
+```
+
+Set in `.env`:
+
+| Setting | Value |
+|---|---|
+| `VALIDATOR_WALLET_DIR`, `VALIDATOR_WALLET_NAME`, `VALIDATOR_HOTKEY` | Your wallet. The name is the folder name, not a path. |
+| `VALIDATOR_SECRET_KEY` | The key you got from the team. |
+| `EDA_ADMIN_TOKEN` | The same value as the EDA server's `V2_ADMIN_TOKEN`. |
+| `EDA_SERVER_URL` | Default `http://localhost:8080`. |
+
+Then start it:
+
+```bash
+make env-check    # lists settings your .env is missing
+make up           # build and start
+make logs         # follow the logs
+make status       # container and heartbeat
+```
+
+## 3. Check that it is working
+
+- The log shows it syncing with the challenge server.
+- Your validator appears on the validators page of the [leaderboard](https://leaderboard.chipforge.io), with its version and free disk.
+- It installs the active quest's evaluator on its own. This can take a while the first time.
+
+## 4. Quest data
+
+Some quests need test data to be downloaded once per validator before the first evaluation. The command is announced with the quest. Until it has completed, evaluations on your machine fail.
+
+<Warning>
+  A validator that is not ready when a quest starts causes faults on real designs. Run the announced preparation steps before submissions open.
+</Warning>

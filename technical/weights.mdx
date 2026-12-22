@@ -1,0 +1,28 @@
+---
+title: "Weights"
+description: "From records to weights on chain."
+---
+
+## From the ladder to weights
+
+1. The challenge server sends each validator the records in probation or being paid, with their windows.
+2. The validator works out the places on its own clock, so a probation ends and a window closes on time even if the server is unreachable.
+3. It gives the miners' share of its weight to the places and the rest to the burn UID.
+4. It sets weights when the places change, and refreshes them regularly.
+
+Miners are paid by the chain, according to the weights validators set and each validator's stake.
+
+## Burn
+
+- The part of each validator's weight that does not go to miners is burned.
+- While no record is being paid, everything is burned.
+- A place that cannot be paid (hotkey no longer registered, banned) is burned or given to the other places.
+
+## Varying weights
+
+The share of each place is not constant. For every tempo of the subnet the challenge server draws a plan: each paid record gets its nominal share moved up or down by a bounded amount.
+
+- Plans are sent only to validators that receive the ladder, a few tempos ahead.
+- Every validator that follows the plan sets the same weights in the same tempo, so they stay in consensus.
+- A validator that copies weights from the chain is always working from an older plan.
+- Over time each record's share averages out to its nominal value.

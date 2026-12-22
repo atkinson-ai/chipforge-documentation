@@ -1,0 +1,43 @@
+---
+title: "Architecture"
+description: "The parts of the system and how they talk to each other."
+---
+
+```mermaid
+flowchart TB
+  M[Miner CLI] -->|signed submission| CS[Challenge server]
+  CS -->|one design at a time| V[Validator neuron]
+  V -->|design + evaluator| E[EDA server]
+  E -->|result + report| V
+  V -->|result| CS
+  CS -->|records and ladder| V
+  V -->|weights| C[(Bittensor chain)]
+  CS -->|public API| L[Leaderboard]
+  C -->|stake, incentives| CS
+```
+
+## Components
+
+| Component | Run by | Role |
+|---|---|---|
+| Challenge server | ChipForge team | Receives designs, queues them, assigns them to validators, compares results, decides records, publishes the public API. |
+| Validator neuron | Each validator | Syncs with the challenge server, sends designs to its EDA server, reports results, sets weights on chain. |
+| EDA server | Each validator | Runs the quest's evaluator on a design: build, simulation, physical design, measurement. |
+| Evaluator bundle | ChipForge chip design team | The quest's signed evaluation logic. Installed by validators automatically. |
+| Miner CLI | Each miner | Downloads the quest, checks and submits designs, fetches results and logs. |
+| Leaderboard | ChipForge team | Shows quests, designs, records, validators and rules from the public API. |
+
+## What the challenge server does not do
+
+- It never evaluates a design itself: results come only from validators.
+- It never holds or sends funds. Rewards are paid by the chain, from the weights validators set.
+- It cannot set weights. It tells validators which records exist; validators put the weights on chain themselves.
+
+## Storage
+
+Design files are stored in object storage with their SHA-256 hash. A validator checks the hash of every file it downloads against the hash the miner signed.
+
+## Source code
+
+- Miner and validator: [ChipForge_SN108](https://github.com/TatsuProject/ChipForge_SN108)
+- EDA server: [chipforge_eda_server](https://github.com/TatsuProject/chipforge_eda_server)

@@ -1,0 +1,37 @@
+---
+title: "How it works"
+description: "A quest from start to payout."
+---
+
+Three kinds of participants take part:
+
+- **Miners** design chips and submit them.
+- **Validators** evaluate each design on their own machine and put weights on chain, which decide who is paid.
+- **The challenge server**, run by the ChipForge team, receives designs, hands them to validators, compares their results and decides which designs are records.
+
+## The life of a design
+
+```mermaid
+flowchart LR
+  A[Quest opens] --> B[Miner submits a design]
+  B --> C[One validator evaluates it]
+  C -->|below the score to beat| D[Scored, shown on the leaderboard]
+  C -->|beats the score to beat| E[A second validator re-runs it]
+  E -->|results agree| F[Record]
+  F --> G[Probation]
+  G --> H[Paid for a fixed window]
+```
+
+1. **A quest opens.** The team publishes the quest package: the specification, the limits and the tools to test a design locally.
+2. **Miners submit.** A submission is one zip file, signed with the miner's hotkey. See [Submitting](/miners/submitting).
+3. **One validator evaluates it.** Designs are handed out one at a time, in the order they arrived. An evaluation can take several hours.
+4. **A possible record is checked twice.** A result that beats the current score to beat is re-run by a different validator. One validator's score alone never sets a record.
+5. **It becomes a record.** When both results agree, the design is a record and the score to beat rises to its score.
+6. **It is paid.** After a probation period the record is paid for a fixed window. See [Rewards](/guides/rewards).
+
+## What keeps it fair
+
+- **Hidden tests.** The tests a design is run on are drawn from the block at which it was received and from a public random value published afterwards. Nobody, including the miner and the validator, can know them in advance.
+- **Same evaluator everywhere.** Every validator runs the same signed evaluator, so two validators give the same result for the same design.
+- **Results stay private until settled.** A validator cannot see another validator's result before sending its own.
+- **Copies don't win.** A file identical to a winning design is refused, and a new record must beat the previous one by a minimum margin.

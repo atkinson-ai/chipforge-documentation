@@ -1,0 +1,58 @@
+---
+title: "Operations"
+description: "Updating, what the validator does, and what to watch."
+---
+
+## What the validator does
+
+- **Syncs** with the challenge server every few seconds.
+- **Evaluates** the design it is handed, one at a time, on its EDA server, within the evaluation window the server sets.
+- **Reports** the result.
+- **Sets weights** on chain: it pays the record ladder the challenge server sends and burns the rest. Weights are refreshed on their own clock, also while a design is being evaluated.
+
+## Updating
+
+Validators do not update themselves. When the team announces a version:
+
+```bash
+# validator
+cd ChipForge_SN108 && git pull && make env-check && make up
+
+# EDA server (does not interrupt an evaluation in progress)
+cd chipforge_eda_server && git pull && docker compose up -d --build --no-deps eda-gateway
+```
+
+State in `./data` is kept across updates. New evaluators for a quest are installed automatically.
+
+## Weights
+
+- The challenge server decides the records from every validator's results. Your validator follows that ladder.
+- The team can withhold the ladder from a validator that is not ready or not taking work. Such a validator burns until it is working again.
+- The ladder's shares change slightly every tempo. A validator that sets weights it did not receive from the challenge server ends up out of line with the others and loses trust.
+
+Nothing needs to be configured for any of this.
+
+## Faults
+
+An evaluation that fails for a reason on your side (EDA server unreachable, out of memory, missing quest data) is a **system fault**: the design goes to another validator and the fault is counted against your validator, not the miner. Repeated faults mean your machine needs attention.
+
+## If the team pauses your validator
+
+The team can pause a single validator, for example while its machine is not ready for a quest. A paused validator is handed no designs; you do not need to change anything, and work resumes when the pause is lifted.
+
+## Health checks
+
+```bash
+curl https://api.chipforge.io/health       # challenge server
+curl http://localhost:8080/v2/health       # your EDA server
+make status                                # your validator
+```
+
+## Common problems
+
+| Symptom | Cause |
+|---|---|
+| `the EDA server refused the evaluation (HTTP 401)` | `EDA_ADMIN_TOKEN` does not match the EDA server's `V2_ADMIN_TOKEN`. |
+| Evaluations fail as out of resources | Not enough memory, or another workload on the machine. |
+| Evaluator does not install | Less than 100 GB free disk. |
+| Settings missing after an update | Run `make env-check`. |

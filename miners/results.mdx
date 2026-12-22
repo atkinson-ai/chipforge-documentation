@@ -1,0 +1,47 @@
+---
+title: "Results"
+description: "Following your design after you submit."
+---
+
+## Status
+
+```bash
+python3 python_scripts/miner_cli.py status         # the quest and your submissions
+python3 python_scripts/miner_cli.py submissions    # all your submissions
+```
+
+The [leaderboard](https://leaderboard.chipforge.io) has a page for every design and every miner.
+
+| Status | Meaning |
+|---|---|
+| Queued | Waiting for a validator. Can still be replaced or withdrawn. |
+| Being evaluated | A validator is running it. This can take several hours. |
+| Evaluated | It has a result: a score, or a rejection with a reason. |
+| Record candidate | Its score beats the score to beat; a second validator is re-running it. |
+| Record | Confirmed. See [Rewards](/guides/rewards). |
+| Exhausted | Several validators hit a system fault on it. Contact the team. |
+| Voided | Removed by the team for breaking the rules. |
+
+## Reading a result
+
+A design's page shows the verdict, the tier it reached, the measured figures and, for a failure, the reason and who is at fault. See [Scoring](/guides/scoring).
+
+- **Rejected, miner fault**: fix the design. The reason names the stage, for example a missing compiler or a failed build.
+- **System fault**: nothing to do. Another validator evaluates it.
+
+## Full logs
+
+The public page shows a summary. The full evaluation logs go only to the miner who submitted the design:
+
+```bash
+python3 python_scripts/miner_cli.py logs <submission_id>
+```
+
+## Winning designs
+
+When the subnet has reveals switched on, winning designs become available to registered hotkeys after a delay:
+
+```bash
+python3 python_scripts/miner_cli.py reveals
+python3 python_scripts/miner_cli.py reveal-download <submission_id>
+```

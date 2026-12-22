@@ -1,0 +1,41 @@
+---
+title: "Rewards"
+description: "How records are decided and paid."
+---
+
+## Becoming a record
+
+- A design's result must **beat the score to beat**. From the second record of a quest on, it must beat it by more than a minimum margin.
+- The result must be **confirmed by a second validator**. Both must agree.
+- Records are crowned in the order the designs were submitted. Ties go to the earlier submission.
+- The score to beat then rises to the new record's score.
+
+## Probation, then a paid window
+
+Every record goes through two phases:
+
+1. **Probation.** The record earns nothing yet. This is the time in which the team can review it and void it if it broke the rules.
+2. **Paid window.** The record is paid for a fixed number of hours.
+
+## The ladder
+
+Several records can be paid at the same time. The newest records in their paid window hold the places of the ladder, newest first, up to the ladder's size. Each place gets a fixed fraction of the place above it.
+
+For example, with three places and a ratio of 0.35, the shares are about 68%, 24% and 8% of what miners receive.
+
+- While only one record is being paid, it holds the only place.
+- A place whose hotkey is no longer registered, or is banned, is skipped.
+
+## What miners receive
+
+Validators give a set percentage of their weight to the ladder. The rest is burned. While no record is being paid, everything is burned.
+
+## Why your share moves a little
+
+A record's share is not exactly the same in every tempo (about 72 minutes). It moves above and below its nominal value and averages out to it over time. Lower places move more, in relative terms, than the first place.
+
+This is deliberate: it makes it unprofitable for a validator to copy other validators' weights instead of doing the evaluation work.
+
+## Where to see it
+
+The [leaderboard](https://leaderboard.chipforge.io) shows every record, whether it is in probation or being paid, when its window ends, and the values of all the settings above.

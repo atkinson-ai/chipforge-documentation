@@ -1,0 +1,40 @@
+---
+title: "Evaluator"
+description: "The signed evaluation logic every validator runs."
+---
+
+## Bundles
+
+A quest's evaluation logic ships as an **evaluator bundle**: a versioned, signed package published by the chip design team.
+
+- The challenge server announces the bundle in use, by its SHA-256.
+- Validators download it, verify the signature and install it on their EDA server automatically.
+- A design is only assigned to a validator that reports that exact bundle as ready.
+- When a new bundle version is published, designs still waiting move to it.
+
+## Hidden tests
+
+The inputs a design is tested on are not fixed. For each submission they are derived from:
+
+1. the chain block at which the challenge server received the design, and
+2. a public random value (drand) published after that block.
+
+Both are public afterwards, so any validator derives the same tests, and anyone can check them. Neither can be known at the time of submission.
+
+## Tiers
+
+| Tier | Stage |
+|---|---|
+| T0 | Intake checks on the package and its declarations. |
+| T1 | Build, simulation on the hidden tests, physical design. |
+| T2 | Accuracy, energy and the score. |
+
+An evaluation stops at the first failure and reports the tier it reached.
+
+## Tools
+
+The evaluator uses open-source tools for simulation and the physical design flow, and open cell libraries. Results are simulation results; figures projected to another process node are labelled as projected in the report.
+
+## The report
+
+Every evaluation produces a structured report: verdict, tier reached, per-workload measurements, physical results, and for a failure a code, a stage and who is at fault. The challenge server stores it, publishes a summary, and gives the full logs to the submitting miner.

@@ -10,13 +10,75 @@
   "favicon": "/favicon.svg",
   "navigation": {
     "tabs": [
-       {
-        "tab": "White Paper",
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "index",
+              "guides/how-it-works",
+              "guides/quests",
+              "guides/scoring",
+              "guides/rewards",
+              "guides/faq"
+            ]
+          },
+          {
+            "group": "Miners",
+            "pages": [
+              "miners/quickstart",
+              "miners/submitting",
+              "miners/testing-locally",
+              "miners/results"
+            ]
+          },
+          {
+            "group": "Validators",
+            "pages": [
+              "validators/requirements",
+              "validators/setup",
+              "validators/operations"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Technical",
+        "groups": [
+          {
+            "group": "System",
+            "pages": [
+              "technical/architecture",
+              "technical/evaluation-flow",
+              "technical/evaluator",
+              "technical/weights",
+              "technical/security"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API reference",
+        "groups": [
+          {
+            "group": "Challenge server API",
+            "pages": [
+              "api-reference/introduction",
+              "api-reference/public",
+              "api-reference/miner",
+              "api-reference/validator"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "White paper",
         "groups": [
           {
             "group": "Executive Summary",
             "pages": [
-              "index",
+              "whitepaper/index",
               "whitepaper/intro"
             ]
           },
@@ -105,98 +167,24 @@
             ]
           }
         ]
-      },
-      {
-        "tab": "Technical",
-        "groups": [
-          {
-            "group": "Getting started",
-            "pages": [
-              "system/index",
-              "platform-components",
-              "system-arch",
-              "database",
-              "file-storage"
-            ]
-          },
-          {
-            "group": "System Workflows",
-            "pages": [
-              "system-workflows",
-              "system/design-score",
-              "system/batch-distribution",
-              "system/error"
-            ]
-          },
-          {
-            "group": "EDA Server",
-            "pages": [
-              "eda",
-              "system/evaluation",
-              "system/performance",
-              "system/validator"
-            ]
-          },
-          {
-            "group": "Scoring Methodology",
-            "pages": [
-              "scoring",
-              "system/score-method",
-              "system/dynamic-scoring",
-              "system/detailed",
-              "system/security"
-            ]
-          },
-          {
-            "group": "Performance & Scalability",
-            "pages": [
-              "performance",
-              "system/monitoring"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "API reference",
-        "groups": [
-          {
-            "group": "API documentation",
-            "pages": [
-              "api-reference/introduction"
-            ]
-          },
-          {
-            "group": "Miner Endpoints",
-            "pages": [
-              "api-reference/endpoint/active",
-              "api-reference/endpoint/info",
-              "api-reference/endpoint/generate",
-              "api-reference/endpoint/submit",
-              "api-reference/endpoint/check"
-            ]
-          },
-          {
-            "group": "Validator Endpoints",
-            "pages": [
-              "api-reference/endpoint/test",
-              "api-reference/endpoint/current",
-              "api-reference/endpoint/score"
-            ]
-          }
-        ]
       }
     ],
     "global": {
       "anchors": [
         {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
+          "anchor": "Leaderboard",
+          "href": "https://leaderboard.chipforge.io",
+          "icon": "trophy"
         },
         {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
+          "anchor": "GitHub",
+          "href": "https://github.com/TatsuProject/ChipForge_SN108",
+          "icon": "github"
+        },
+        {
+          "anchor": "Discord",
+          "href": "https://discord.com/channels/799672011265015819/1408463235082092564",
+          "icon": "discord"
         }
       ]
     }
@@ -214,27 +202,145 @@
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://chipforge.io/"
+      "label": "Leaderboard",
+      "href": "https://leaderboard.chipforge.io"
     }
   },
   "contextual": {
     "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
   },
   "footer": {
     "socials": {
       "x": "https://x.com/TatsuEcosystem",
-      "github": "https://github.com/TatsuProject/ChipForge_SN84",
+      "github": "https://github.com/TatsuProject/ChipForge_SN108",
       "website": "https://chipforge.io/"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/system/index",
+      "destination": "/technical/architecture"
+    },
+    {
+      "source": "/platform-components",
+      "destination": "/technical/architecture"
+    },
+    {
+      "source": "/system-arch",
+      "destination": "/technical/architecture"
+    },
+    {
+      "source": "/database",
+      "destination": "/technical/architecture"
+    },
+    {
+      "source": "/file-storage",
+      "destination": "/technical/architecture"
+    },
+    {
+      "source": "/system-workflows",
+      "destination": "/technical/evaluation-flow"
+    },
+    {
+      "source": "/system/design-score",
+      "destination": "/technical/evaluation-flow"
+    },
+    {
+      "source": "/system/batch-distribution",
+      "destination": "/technical/evaluation-flow"
+    },
+    {
+      "source": "/system/error",
+      "destination": "/technical/evaluation-flow"
+    },
+    {
+      "source": "/eda",
+      "destination": "/technical/evaluator"
+    },
+    {
+      "source": "/system/evaluation",
+      "destination": "/technical/evaluator"
+    },
+    {
+      "source": "/system/performance",
+      "destination": "/technical/evaluator"
+    },
+    {
+      "source": "/system/validator",
+      "destination": "/validators/operations"
+    },
+    {
+      "source": "/scoring",
+      "destination": "/guides/scoring"
+    },
+    {
+      "source": "/system/score-method",
+      "destination": "/guides/scoring"
+    },
+    {
+      "source": "/system/dynamic-scoring",
+      "destination": "/guides/scoring"
+    },
+    {
+      "source": "/system/detailed",
+      "destination": "/guides/scoring"
+    },
+    {
+      "source": "/system/security",
+      "destination": "/technical/security"
+    },
+    {
+      "source": "/performance",
+      "destination": "/technical/architecture"
+    },
+    {
+      "source": "/system/monitoring",
+      "destination": "/validators/operations"
+    },
+    {
+      "source": "/system/rest",
+      "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/api-reference/endpoint/active",
+      "destination": "/api-reference/miner"
+    },
+    {
+      "source": "/api-reference/endpoint/info",
+      "destination": "/api-reference/miner"
+    },
+    {
+      "source": "/api-reference/endpoint/generate",
+      "destination": "/api-reference/miner"
+    },
+    {
+      "source": "/api-reference/endpoint/submit",
+      "destination": "/api-reference/miner"
+    },
+    {
+      "source": "/api-reference/endpoint/check",
+      "destination": "/api-reference/miner"
+    },
+    {
+      "source": "/api-reference/endpoint/test",
+      "destination": "/api-reference/validator"
+    },
+    {
+      "source": "/api-reference/endpoint/current",
+      "destination": "/api-reference/validator"
+    },
+    {
+      "source": "/api-reference/endpoint/score",
+      "destination": "/api-reference/validator"
+    }
+  ]
 }

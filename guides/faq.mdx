@@ -1,0 +1,36 @@
+---
+title: "FAQ"
+---
+
+<AccordionGroup>
+  <Accordion title="Do I need a GPU or special hardware to mine?">
+    No GPU. Mining is design work: you write hardware and software and test it with open-source tools. Running the full evaluator locally needs a strong machine; see [Testing locally](/miners/testing-locally).
+  </Accordion>
+  <Accordion title="How many designs can I submit?">
+    Each hotkey has a cap per quest, and a hotkey may be limited to one quest. The current values are in the Rules section of the leaderboard. Test locally before you submit.
+  </Accordion>
+  <Accordion title="Can I change a design after submitting?">
+    Yes, while no validator has picked it up yet: you can replace it or withdraw it a limited number of times. After that it cannot be changed.
+  </Accordion>
+  <Accordion title="Why are submissions closed right after a quest starts?">
+    New quests bring a new evaluator. The first hours let validators install and prepare it, and let the team catch problems before the queue fills.
+  </Accordion>
+  <Accordion title="My design shows a system fault. Did I lose my submission?">
+    No. A system fault is not your fault: the design goes to another validator. If the same fault repeats on several validators the design is marked exhausted; tell the team on Discord, and it can be put back in the queue once the cause is fixed.
+  </Accordion>
+  <Accordion title="My design passed locally but failed on a validator. Why?">
+    Validators run it on hidden tests that are drawn after you submit. A design passes on any draw only if it is correct in general.
+  </Accordion>
+  <Accordion title="I set a record. Why am I not paid yet?">
+    Every record starts with a probation period in which it earns nothing. Payment starts when probation ends.
+  </Accordion>
+  <Accordion title="Why does my reward change from tempo to tempo?">
+    A record's share moves around its nominal value on purpose. See [Rewards](/guides/rewards).
+  </Accordion>
+  <Accordion title="Are winning designs published?">
+    The subnet can reveal winning designs to registered hotkeys after a delay. The leaderboard shows the policy of the active quest.
+  </Accordion>
+  <Accordion title="Where do I ask for help?">
+    On [Discord](https://discord.com/channels/799672011265015819/1408463235082092564).
+  </Accordion>
+</AccordionGroup>

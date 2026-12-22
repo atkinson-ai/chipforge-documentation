@@ -1,0 +1,56 @@
+---
+title: "Submitting"
+description: "What a submission is, and the rules around it."
+---
+
+## The file
+
+- One **zip file**, at most 50 MB.
+- Its contents are defined by the quest package. For the AI accelerator quests a submission is complete: the chip design, its compiler and its software together.
+- The miner CLI checks the file before it uploads.
+
+## What happens when you submit
+
+1. The CLI signs the request and the file's hash with your hotkey.
+2. The challenge server checks the signature, your registration and the limits below, stores the file, and records the chain block at which it was received.
+3. The design joins the queue. Its place is its arrival time.
+
+The block at which your design was received is used later to draw its hidden tests, so they cannot be known when you submit.
+
+## Limits
+
+| Limit | Meaning |
+|---|---|
+| Cap per hotkey | How many designs one hotkey can submit in a quest. |
+| One quest per hotkey | When on, a hotkey that submitted in another quest is refused. |
+| Cooldown | Minimum time between two submissions from one hotkey. |
+| Closed at the start | Submissions open some hours after the quest starts. |
+| Cutoff | Submissions close some hours before the quest ends. |
+| No copies | A file identical to a winning design is refused. |
+| Submission fee | The subnet can switch on a fee per submission. When on, it is shown in the rules. |
+
+Current values: the Rules section of the [leaderboard](https://leaderboard.chipforge.io), or `GET https://api.chipforge.io/api/v1/public/rules`.
+
+## Replace
+
+While your design is still queued (no validator has picked it up), you can replace it with a new file. It keeps its place in the queue, does not use up your cap, and draws new hidden tests like any new submission. Each design can be replaced a limited number of times.
+
+```bash
+python3 python_scripts/miner_cli.py replace new_design.zip
+python3 python_scripts/miner_cli.py replace new_design.zip --submission-id <id>
+```
+
+## Withdraw
+
+While your design is still queued you can also withdraw it. A withdrawn design does not count against your cap, and you can submit again right away. Withdrawals per quest are limited.
+
+```bash
+python3 python_scripts/miner_cli.py withdraw
+python3 python_scripts/miner_cli.py withdraw --submission-id <id>
+```
+
+Once a validator has started on a design it can no longer be replaced or withdrawn.
+
+## Pauses
+
+If the team pauses submissions, the CLI and the leaderboard show the reason. Designs already in the queue keep their place.

@@ -1,0 +1,31 @@
+---
+title: "Security"
+description: "Authentication and integrity."
+---
+
+## Authentication
+
+- **Miners** sign every request with their hotkey (sr25519). The server checks the signature, a recent timestamp and that the hotkey is registered on the subnet.
+- **Validators** sign with their hotkey and also carry a validator key issued by the team. The server checks stake and validator status from the chain.
+- **Public endpoints** need no key. They are cached and rate limited per IP.
+
+## Integrity
+
+- Every design file is identified by its SHA-256, signed by the miner and checked by the validator after download.
+- Evaluator bundles are signed, and validators verify the signature before installing.
+- A validator's result names the design and the evaluator it ran; a result for a design the validator was not assigned is refused.
+
+## Isolation
+
+- A validator's EDA server accepts requests only with its token, and its port should not be reachable from the internet.
+- Designs are untrusted input. The evaluator builds and runs them inside containers with resource and time limits.
+
+## Fairness
+
+- A validator cannot see another validator's result before reporting its own.
+- An assignment does not reveal whether it is a first evaluation, a confirmation or an audit.
+- Hidden tests are fixed by the chain and a public random value, not by any participant.
+
+## Reporting a problem
+
+Report security issues privately to the team on [Discord](https://discord.com/channels/799672011265015819/1408463235082092564) or at contact@tatsuecosystem.io.

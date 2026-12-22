@@ -1,0 +1,39 @@
+---
+title: "Quests"
+description: "What a quest is and how its timeline works."
+---
+
+A quest is one competition with one design target. Only one quest is active at a time.
+
+## What a quest defines
+
+- **The target**: what the chip must do, for example run a given set of AI models with bit-exact results.
+- **The limits**: such as maximum area and maximum power.
+- **The score**: how a design is ranked. See [Scoring](/guides/scoring).
+- **The package**: specification, reference material and the evaluator for local testing.
+
+## Timeline
+
+| Phase | What happens |
+|---|---|
+| Start | The quest goes live. Submissions stay closed for the first hours, so that validators can prepare and the team can catch problems with real designs early. |
+| Open | Miners submit. Designs are evaluated in the order they arrive. |
+| Cutoff | Submissions close some hours before the quest ends, so that every design can still be evaluated. |
+| End | The quest closes. Records keep the reward window they earned. |
+
+The exact times of the active quest are shown on the [leaderboard](https://leaderboard.chipforge.io).
+
+## Limits on submitting
+
+- **A cap per hotkey.** Each hotkey can submit a limited number of designs per quest.
+- **One quest per hotkey.** When this rule is on, a hotkey that has submitted in one quest cannot submit in another: register a new hotkey for a new quest.
+- **A cooldown** between two submissions from the same hotkey.
+- **Replace and withdraw.** A design that no validator has picked up yet can be replaced or withdrawn a limited number of times. See [Submitting](/miners/submitting).
+
+<Note>
+  The current values of all of these are listed in the Rules section of the leaderboard, and as data at `GET /api/v1/public/rules`.
+</Note>
+
+## When things go wrong
+
+Evaluation problems that are not the miner's fault (a validator crashing, a tool failure) do not count against the design: it goes to another validator. If needed, the team pauses submissions or evaluations while a fix is rolled out, and puts affected designs back in the queue. Pauses are shown on the leaderboard.

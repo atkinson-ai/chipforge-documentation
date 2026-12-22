@@ -1,0 +1,33 @@
+---
+title: "Testing locally"
+description: "Run the evaluator on your own machine before you submit."
+---
+
+The same evaluator that validators run is available to miners through the [ChipForge EDA server](https://github.com/TatsuProject/chipforge_eda_server). Running it locally shows you the verdict and the figures your design would get.
+
+## Set up
+
+Follow the EDA server's README: it needs Docker on an x86-64 Linux machine. Point it at the evaluator from the quest package and start it:
+
+```bash
+git clone https://github.com/TatsuProject/chipforge_eda_server
+cd chipforge_eda_server
+# set CF_V2_EVALUATOR_ZIP in .env to the evaluator from the quest package
+make start
+```
+
+A full evaluation is heavy: validators use 16 cores and 64 GB of RAM, and it still takes hours. On a smaller machine it is slower and may run out of memory.
+
+## Run a design
+
+The README's "Miners: test a design" section has the exact commands: you send the zip to `POST /v2/evaluate` and read the result from `GET /v2/status/<id>`.
+
+## What a local pass means
+
+Your local hidden tests are not the ones validators will use. Validators draw them from the block at which your submission was received and from a public random value published after it.
+
+A design that is correct in general passes on any draw. A design tuned to the tests it saw locally will fail.
+
+<Tip>
+  Use `submit --dry_run` as a last step: it checks the file the way the server will, without using a submission.
+</Tip>
