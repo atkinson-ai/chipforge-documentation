@@ -3,9 +3,9 @@
   "theme": "almond",
   "name": "ChipForge",
   "colors": {
-    "primary": "#1D7FFF",
-    "light": "#13DDDD",
-    "dark": "#1D7FFF"
+    "primary": "#4E924E",
+    "light": "#5AB834",
+    "dark": "#4E924E"
   },
   "favicon": "/favicon.svg",
   "navigation": {
